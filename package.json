@@ -1,0 +1,17 @@
+{
+  "name": "lotline-relate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An ingredient recall workbench powered by embedded Relate",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/trace.test.mjs tests/blend.test.mjs tests/finalist.test.mjs tests/rejoin.test.mjs tests/dispatch.test.mjs tests/import.test.mjs tests/followup.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.5.0"
+  }
+}

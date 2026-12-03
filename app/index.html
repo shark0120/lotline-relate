@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163f36" />
+    <meta
+      name="description"
+      content="Trace ingredient lots from supplier order to kitchen prep with embedded Relate."
+    />
+    <title>Lotline · Recall desk</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./" aria-label="Lotline home"
+          ><i aria-hidden="true"></i>Lotline</a
+        ><span>Ingredient traceability</span>
+        <div class="runtime" id="runtime" role="status">Opening Relate…</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Synthetic recall exercise</p>
+          <h1>Recall desk<span>.</span></h1>
+        </div>
+        <div class="desk-actions">
+        <button id="open-import" disabled>Import dispatches</button>
+        <button id="open-add" class="primary" disabled>
+          <b aria-hidden="true">+</b> Add batch
+        </button>
+        </div>
+      </div>
+      <div class="case-bar">
+        <p class="intro" id="case-description">
+          Follow an ingredient from receiving dock to kitchen prep.
+        </p>
+        <label
+          >Exercise
+          <select id="exercise">
+            <option value="receiving">Basil deliveries</option>
+            <option value="blend">Two kettle runs</option>
+            <option value="review">Resolve a held weigh slip</option>
+            <option value="rejoin">Split, rejoin &amp; dispatch totals</option>
+            <option value="line">Filler log &amp; recall notice</option>
+          </select></label
+        >
+      </div>
+      <p id="import-receipt" role="status" hidden></p>
+      <p id="fault" role="alert" hidden></p>
+      <section class="summary" aria-label="Trace scope">
+        <div class="origin">
+          <label class="eyebrow" for="anchor">Trace from record</label
+          ><select id="anchor" disabled></select>
+          <div class="subline" id="origin-detail">Loading records…</div>
+        </div>
+        <div class="stat">
+          <strong id="stores">—</strong><span>Material-linked stores</span>
+        </div>
+        <div class="stat">
+          <strong id="meals">—</strong><span>Meal batches</span>
+        </div>
+        <div class="stat">
+          <strong id="paths">—</strong><span>Evidence paths</span>
+        </div>
+      </section>
+      <details id="dispatch-panel" class="dispatch-panel">
+        <summary>Dispatch reconciliation</summary>
+        <p>
+          Count each shipment once. Gram estimates cover the selected ingredient
+          in direct deliveries. Inventory and equipment residue are unmeasured.
+        </p>
+        <div id="dispatch-summary" aria-live="polite"></div>
+        <div class="dispatch-scroll">
+          <table aria-label="Dispatch reconciliation">
+            <thead>
+              <tr>
+                <th>Dispatch</th>
+                <th>Store</th>
+                <th>Evidence</th>
+                <th>Shipped mass</th>
+                <th>Known recipe estimate</th>
+                <th>Direct estimate</th>
+              </tr>
+            </thead>
+            <tbody id="dispatch-rows"></tbody>
+          </table>
+        </div>
+        <button id="dispatch" class="primary" disabled>
+          Download dispatch CSV
+        </button>
+      </details>
+      <nav aria-label="Trace view">
+        <button id="impact-tab" aria-pressed="true">Store impact</button
+        ><button id="source-tab" aria-pressed="false">Meal provenance</button>
+      </nav>
+      <section id="impact-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Downstream trace</p>
+            <h2>Store ledger</h2>
+          </div>
+          <span class="key"><i></i> Linked to selected record</span>
+        </div>
+        <div id="ledger" aria-live="polite"></div>
+      </section>
+      <section id="source-view" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Upstream trace</p>
+            <h2>Meal provenance</h2>
+          </div>
+          <div>
+            <label for="meal" class="eyebrow">Kitchen prep ticket</label
+            ><select id="meal"></select>
+          </div>
+        </div>
+        <div id="provenance" aria-live="polite"></div>
+      </section>
+      <section id="line-review" aria-label="Equipment evidence" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Equipment log</p>
+            <h2>Line assessment</h2>
+          </div>
+        </div>
+        <div id="line-results"></div>
+      </section>
+      <section class="notice-bar" aria-label="Recall notification export">
+        <div>
+          <h2>Recall notice list</h2>
+          <p id="notice-count" aria-live="polite"></p>
+          <small
+            >Synthetic draft · verify hazard, contacts and disposition before
+            release.</small
+          >
+        </div>
+        <div class="export-actions">
+          <button id="csv" disabled>Export CSV</button
+          ><button id="json" disabled>Export JSON</button
+          ><small id="export-feedback" role="status"></small>
+        </div>
+      </section>
+      <details id="handover-panel" class="dispatch-panel">
+        <summary>Shift handover · store follow-up</summary>
+        <p>Record a human contact attempt or a store's acknowledgment of this drill notice. Nothing is sent. Follow-up applies to the selected incident and store.</p>
+        <p id="handover-count" role="status"></p>
+        <div class="dispatch-scroll"><table aria-label="Store follow-up"><thead><tr>
+          <th>Store</th><th>Exposure evidence</th><th>Follow-up</th><th>Activity record</th>
+        </tr></thead><tbody id="handover-rows"></tbody></table></div>
+        <button id="handover" class="primary" disabled>Download handover CSV</button>
+        <p id="handover-feedback" role="status"></p>
+      </details>
+      <details class="query">
+        <summary>Inspect the Cypher query</summary>
+        <div class="query-body">
+          <p id="params"></p>
+          <pre id="cypher"></pre>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>Lotline / Synthetic training records</span
+      ><span>Built with Relate by Neo4j · AI-assisted development</span>
+    </footer>
+    <dialog id="follow-dialog" aria-labelledby="follow-title">
+      <form id="follow-form">
+        <h2 id="follow-title">Log store follow-up</h2><p id="follow-scope"></p>
+        <label>Activity<select id="follow-kind"><option value="receipt_correction" hidden disabled>Correct a receipt confirmation</option><option value="attempted" selected>Contact attempted</option><option value="confirmed">Store confirmed receipt</option></select></label>
+        <label>Contact date (Asia/Taipei)<input type="date" id="follow-day" required></label>
+        <label>Channel<select id="follow-channel"><option value="phone">Phone</option><option value="email">Email</option><option value="in_person">In person</option></select></label>
+        <label>Operator ID or initials<input id="follow-operator" required maxlength="64"></label>
+        <label>Evidence reference (contact, reply or correction)<input id="follow-ref" required maxlength="64"></label>
+        <label id="follow-responder" hidden>Store respondent confirming receipt (name or role)<input id="follow-by" maxlength="80"></label>
+        <label id="follow-reason-label" hidden>Why does this reply not confirm this incident?<textarea id="follow-reason" maxlength="240" rows="2"></textarea></label>
+        <p id="follow-effect" hidden></p>
+        <p id="follow-error" role="alert"></p>
+        <div class="desk-actions"><button type="button" id="follow-cancel">Cancel</button>
+        <button class="primary" id="follow-save">Save local record</button></div>
+      </form>
+    </dialog>
+    <dialog id="import-desk" aria-labelledby="import-title">
+      <h2 id="import-title">Import dispatch notes</h2>
+      <div class="import-content">
+      <p>One note per row. Use an existing lot and destination store ID. Leave shipped grams blank when unweighed. A note records the destination only. Meal, receipt and dispatch date remain unverified.</p>
+      <p><a href="./dispatch-import-example.csv" download>Download sample CSV</a> for the Split, rejoin &amp; dispatch totals exercise.</p>
+      <p>To weigh a previously unweighed dispatch, <a href="./signed-weight-example.csv" download>download the signed-weight CSV</a>. Supply the same lot and destination, the measured grams, date and signed slip reference. One slip per file. Enter today or an earlier date on the Asia/Taipei business calendar.</p>
+      <p>To close a date review, use the <a href="./weight-replacement-example.csv" download>replacement CSV example</a> from the review exercise. Identify the superseded slip, distinct signed source and reviewer.</p>
+      <label>Choose a UTF-8 dispatch or signed-weight CSV (64 KiB max)
+        <input type="file" id="import-file" accept=".csv,text/csv" />
+      </label>
+      <details><summary>CSV columns and limits</summary>
+        <p>Dispatch notes · 1–100 rows</p><code>dispatch_id,lot_id,store_id,shipped_g</code>
+        <p>Weight supplement · one row. Keep the referenced slip for review.</p>
+        <code>dispatch_id,lot_id,store_id,measured_g,measured_on,source_ref</code>
+        <p>Replacement · one signed slip and one review decision. Add <code>replaces_source_ref,reviewed_by,review_reason</code> after the six signed-weight columns. Use reviewer initials or ID and reason <code>corrected_slip</code> or <code>reweighed</code>.</p>
+      </details>
+      <details><summary>Look up lot and store IDs in this exercise</summary>
+        <p id="import-lots"></p><p id="import-stores"></p>
+      </details>
+      <p role="status" id="import-status"></p>
+      <div class="dispatch-scroll" id="import-preview"></div>
+      </div>
+      <div class="desk-actions">
+        <button id="import-cancel">Cancel</button>
+        <button class="primary" id="import-confirm" disabled>Import new dispatches</button>
+      </div>
+    </dialog>
+    <dialog id="add">
+      <form id="form">
+        <div class="dialog-title">
+          <div>
+            <p class="eyebrow">Receiving desk</p>
+            <h2>Add a batch</h2>
+          </div>
+          <button type="button" id="dismiss" aria-label="Close form">×</button>
+        </div>
+        <p>Record a split or choose a second input to make a blend.</p>
+        <label>Parent lot<select id="parent" required></select></label>
+        <label>Second input<select id="second-parent"></select></label>
+        <label
+          >New lot ID<input
+            id="new-id"
+            required
+            maxlength="24"
+            pattern="[A-Za-z0-9][A-Za-z0-9\-]{1,23}"
+            placeholder="JURY-01"
+            autocomplete="off"
+        /></label>
+        <label>Destination store<select id="store" required></select></label>
+        <label
+          >Meal name<input
+            id="new-meal"
+            required
+            maxlength="60"
+            placeholder="Pesto flatbread"
+        /></label>
+        <details class="weights">
+          <summary>Optional recipe &amp; shipment weights</summary>
+          <label
+            >First input share (%)<input
+              type="number"
+              id="firstPct"
+              min="0"
+              max="100"
+              step="any"
+          /></label>
+          <label
+            >First input (g)<input type="number" id="firstG" min="0" step="any"
+          /></label>
+          <label
+            >Second input (g)<input
+              type="number"
+              id="secondG"
+              min="0"
+              step="any"
+          /></label>
+          <label
+            >Dispatched lot mass (g)<input
+              type="number"
+              id="shippedG"
+              min="0"
+              step="any"
+          /></label>
+        </details>
+        <p class="error" role="alert" id="form-error" hidden></p>
+        <button class="primary" id="save">Save &amp; trace batch</button>
+      </form>
+    </dialog>
+    <script type="module" src="./ui.js"></script>
+  </body>
+</html>

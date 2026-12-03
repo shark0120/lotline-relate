@@ -1,0 +1,31 @@
+// Two fictional kettle runs share an oil lot and a line, but only one uses CH-41.
+export const blendSeed = `
+CREATE
+ (p:SupplyOrder {id:'PO-41',name:'South Field',detail:'Chilli delivery A'}),
+ (q:SupplyOrder {id:'PO-42',name:'South Field',detail:'Chilli delivery B'}),
+ (r:SupplyOrder {id:'PO-08',name:'Arrow Mill',detail:'Oil delivery'}),
+ (ch:Lot {id:'CH-41',name:'Dried chilli',detail:'Flagged receiving lot'}),
+ (clean:Lot {id:'CH-42',name:'Dried chilli',detail:'Independent receiving lot'}),
+ (oil:Lot {id:'OIL-8',name:'Sunflower oil',detail:'Used in both kettle runs'}),
+ (e:Transformation {id:'KET-41',name:'Kettle run 41',detail:'Line 1 · morning'}),
+ (f:Transformation {id:'KET-42',name:'Kettle run 42',detail:'Line 1 · afternoon'}),
+ (a:Lot {id:'JAR-41A',name:'Chilli crisp',detail:'Morning fill A'}),
+ (b:Lot {id:'JAR-41B',name:'Chilli crisp',detail:'Morning fill B'}),
+ (c:Lot {id:'JAR-42',name:'Chilli crisp',detail:'Afternoon fill'}),
+ (t:Lot {id:'TRAY-41',name:'Chilli crisp',detail:'Split from morning fill A'}),
+ (d:Shipment {id:'DN-E1',name:'East delivery',detail:'Morning'}),
+ (h:Shipment {id:'DN-M1',name:'Market delivery',detail:'Morning'}),
+ (i:Shipment {id:'DN-H2',name:'Hill delivery',detail:'Afternoon'}),
+ (j:Meal {id:'PREP-E1',name:'Chilli noodles',detail:'Morning fill'}),
+ (k:Meal {id:'PREP-M1',name:'Chilli noodles',detail:'Morning fill'}),
+ (l:Meal {id:'PREP-H2',name:'Chilli noodles',detail:'Afternoon fill'}),
+ (u:Store {id:'ST-EQ',name:'East Quay',detail:'Harbour district'}),
+ (v:Store {id:'ST-MH',name:'Market Hall',detail:'Central district'}),
+ (w:Store {id:'ST-HS',name:'Hill Street',detail:'North district'}),
+ (p)-[:SUPPLIED]->(ch), (q)-[:SUPPLIED]->(clean), (r)-[:SUPPLIED]->(oil),
+ (ch)-[:INPUT_TO]->(e), (oil)-[:INPUT_TO]->(e), (e)-[:PRODUCED]->(a), (e)-[:PRODUCED]->(b),
+ (clean)-[:INPUT_TO]->(f), (oil)-[:INPUT_TO]->(f), (f)-[:PRODUCED]->(c),
+ (a)-[:SPLIT_INTO]->(t), (t)-[:DISPATCHED]->(d), (b)-[:DISPATCHED]->(h), (c)-[:DISPATCHED]->(i),
+ (d)-[:USED_IN]->(j), (h)-[:USED_IN]->(k), (i)-[:USED_IN]->(l),
+ (j)-[:SERVED_AT]->(u), (k)-[:SERVED_AT]->(v), (l)-[:SERVED_AT]->(w)
+`;

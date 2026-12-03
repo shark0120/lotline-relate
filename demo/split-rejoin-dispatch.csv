@@ -1,0 +1,5 @@
+﻿row_type,selected_record,dispatch_id,store_ids,shipped_lots,basis,shipped_g,known_recipe_estimate_g,direct_estimate_status,known_subtotal_g,unknown_direct_dispatch_count,overall_recipe_estimate_g,overall_status,scope
+"dispatch","SES-7","DN-R1","ST-EQ","LOT-R1","Recorded material",400,100,"known",,,,,
+"dispatch","SES-7","DN-R2","ST-MH","LOT-R2","Possible contact only",600,,"equipment_only",,,,,
+"dispatch","SES-7","DN-TOP","ST-EQ","LOT-R1","Recorded material",,,"unknown",,,,,
+"summary","SES-7",,,,,,,,100,1,,"unknown","Selected material in direct dispatches, estimated by recipe. Inventory and equipment residue are unmeasured."

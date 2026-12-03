@@ -1,0 +1,2 @@
+dispatch_id,lot_id,store_id,measured_g,measured_on,source_ref,replaces_source_ref,reviewed_by,review_reason
+DN-WH-03,SES-B,ST-HS,65,2026-12-02,QA-SCALE-R2,QA-SCALE,SUP-7,reweighed

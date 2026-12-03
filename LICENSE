@@ -1,0 +1,5 @@
+Lotline — project and third-party rights
+
+The original Lotline application, fictional exercise records and original demonstration materials are provided for public inspection and for running and evaluating this hackathon entry. Rights outside the applicable platform and contest terms are reserved by their respective holders.
+
+The official @relate/relate-wasm 1.5.0 engine is licensed separately under the Apache License, Version 2.0. Its license and third-party notices are under licenses/relate-1.5.0/. Those notices and their terms continue to apply. The upstream license for Relate does not relicense Lotline.

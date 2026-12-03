@@ -1,0 +1,127 @@
+1
+00:00:00,384 --> 00:00:02,874
+A supplier flags a sesame lot.
+
+2
+00:00:02,874 --> 00:00:04,719
+Which kitchens need a call?
+
+3
+00:00:05,322 --> 00:00:08,352
+Lotline opens a real Relate graph in this
+browser.
+
+4
+00:00:08,352 --> 00:00:11,521
+The starter exercise shows one hundred
+grams known.
+
+5
+00:00:12,103 --> 00:00:15,608
+Under Exercise, choose Resolve a held weigh
+slip.
+
+6
+00:00:15,608 --> 00:00:19,137
+This case already contains three imported
+warehouse notes.
+
+7
+00:00:19,728 --> 00:00:20,303
+East Quay,
+
+8
+00:00:20,303 --> 00:00:24,233
+Hill Street and Upper Pier have recorded
+deliveries linked to the sesame.
+
+9
+00:00:24,806 --> 00:00:27,931
+Market Hall ran on the same equipment
+before cleaning.
+
+10
+00:00:27,931 --> 00:00:31,810
+That possible contact brings the draft
+notice list to four stores.
+
+11
+00:00:32,415 --> 00:00:37,235
+Back at the warehouse, the known recipe
+subtotal is two hundred thirty grams.
+
+12
+00:00:37,235 --> 00:00:40,004
+Two direct shipments still lack a usable
+weight.
+
+13
+00:00:40,587 --> 00:00:42,702
+Open Hill Street's held slip.
+
+14
+00:00:42,702 --> 00:00:47,336
+It claims sixty grams, but someone entered
+it before its stated weighing date.
+
+15
+00:00:47,336 --> 00:00:49,211
+Those grams are excluded.
+
+16
+00:00:49,806 --> 00:00:54,920
+In Import dispatches, download the
+replacement example, then select that file.
+
+17
+00:00:55,509 --> 00:00:58,209
+The preview matches the same lot and store.
+
+18
+00:00:58,209 --> 00:01:01,458
+The reviewer identifies the earlier slip
+and reports a new signed weight of
+
+19
+00:01:01,458 --> 00:01:03,248
+sixty-five grams.
+
+20
+00:01:03,837 --> 00:01:05,587
+Close the date review.
+
+21
+00:01:05,587 --> 00:01:09,312
+The known subtotal rises to two hundred
+ninety-five grams.
+
+22
+00:01:09,312 --> 00:01:13,786
+One other delivery is still unweighed, so
+the overall total stays unknown.
+
+23
+00:01:14,369 --> 00:01:16,154
+Open the source history.
+
+24
+00:01:16,154 --> 00:01:18,489
+Both slips and the reviewer are here.
+
+25
+00:01:18,489 --> 00:01:21,498
+Only sixty-five grams counts for this
+dispatch.
+
+26
+00:01:22,087 --> 00:01:24,807
+Download the worksheet and the notice
+evidence.
+
+27
+00:01:24,807 --> 00:01:27,366
+The same four stores remain on the list.
+
+28
+00:01:27,366 --> 00:01:29,766
+All records in this drill are synthetic.

@@ -1,0 +1,4 @@
+{
+  "impactQuery": "MATCH p = (order:SupplyOrder)-[:SUPPLIED]->(:Lot)-[:SPLIT_INTO*0..]->(:Lot)-[:DISPATCHED]->(:Shipment)-[:USED_IN]->(meal:Meal)-[:SERVED_AT]->(store:Store)\nWHERE any(n IN nodes(p) WHERE n.id = $anchor)\nRETURN [n IN nodes(p) | {id:n.id, name:n.name, kind:head(labels(n))}] AS steps,\n       [r IN relationships(p) | type(r)] AS links\nORDER BY store.name, meal.id, steps",
+  "sourceQuery": "MATCH p = (order:SupplyOrder)-[:SUPPLIED]->(:Lot)-[:SPLIT_INTO*0..]->(:Lot)-[:DISPATCHED]->(:Shipment)-[:USED_IN]->(meal:Meal)-[:SERVED_AT]->(store:Store)\nWHERE meal.id = $meal\nRETURN [n IN nodes(p) | {id:n.id, name:n.name, kind:head(labels(n))}] AS steps,\n       [r IN relationships(p) | type(r)] AS links\nORDER BY order.id, steps"
+}

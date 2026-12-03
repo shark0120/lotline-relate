@@ -1,0 +1,50 @@
+{
+  "base": "line",
+  "anchor": "SES-7",
+  "augment": "MATCH (s:Lot {id:'SES-7'})-[old:INPUT_TO]->(r:Transformation {id:'R1'}),\n      (lot:Lot {id:'LOT-R1'}), (dispatch:Shipment {id:'DN-R1'}),\n      (meal:Meal {id:'PREP-R1'}), (store:Store {id:'ST-EQ'}),\n      (:Lot)-[weighed:DISPATCHED]->(:Shipment {id:'DN-R4'})\nDELETE old\nSET weighed.massG=300\nCREATE (s)-[:SPLIT_INTO]->(a:Lot {id:'SES-A',name:'Sesame tub A'}),\n       (s)-[:SPLIT_INTO]->(b:Lot {id:'SES-B',name:'Sesame tub B'}),\n       (a)-[:INPUT_TO {massG:100}]->(r), (b)-[:INPUT_TO {massG:150}]->(r),\n       (dispatch)-[:USED_IN]->(:Meal {id:'PREP-R1-B',name:'Second rice bowl'})-[:SERVED_AT]->(store),\n       (lot)-[:DISPATCHED]->(:Shipment {id:'DN-TOP',name:'Unweighed top-up'})-[:USED_IN]->(meal)",
+  "expected": {
+    "directStores": [
+      "ST-EQ"
+    ],
+    "possibleStores": [
+      "ST-MH"
+    ],
+    "recipients": [
+      "ST-EQ",
+      "ST-MH"
+    ],
+    "directPrepCount": 2,
+    "directPathCount": 6,
+    "receipts": {
+      "DN-R1": {
+        "shares": {
+          "SES-A": 0.1,
+          "SES-B": 0.15
+        },
+        "grams": {
+          "SES-A": 40,
+          "SES-B": 60
+        },
+        "shipped": 400,
+        "source": 100,
+        "paths": 4
+      },
+      "DN-TOP": {
+        "shares": {
+          "SES-A": 0.1,
+          "SES-B": 0.15
+        },
+        "grams": {
+          "SES-A": null,
+          "SES-B": null
+        },
+        "shipped": null,
+        "source": null,
+        "paths": 2
+      }
+    },
+    "fraction": 0.25,
+    "knownSubtotal": 100,
+    "allDirectSourceG": null
+  }
+}

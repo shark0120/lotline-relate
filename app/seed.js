@@ -1,0 +1,31 @@
+// Fictional packing slips, receiving records and kitchen prep tickets.
+export const seed = `
+CREATE
+ (o:SupplyOrder {id:'PO-614', name:'Fernbank Growers', detail:'Sweet basil · 02 Dec'}),
+ (c:SupplyOrder {id:'PO-615', name:'Fernbank Growers', detail:'Sweet basil · 02 Dec'}),
+ (oil:SupplyOrder {id:'PO-701', name:'Arrow Mill', detail:'Olive oil · 01 Dec'}),
+ (root:Lot {id:'BAS-614', name:'Sweet basil', detail:'Receiving lot'}),
+ (a:Lot {id:'614-A', name:'Crate A', detail:'First split'}),
+ (b:Lot {id:'614-B', name:'Crate B', detail:'First split'}),
+ (aa:Lot {id:'614-A2', name:'Tray A2', detail:'Repacked from crate A'}),
+ (clean:Lot {id:'BAS-615', name:'Sweet basil', detail:'Separate receiving lot'}),
+ (drum:Lot {id:'OIL-701', name:'Olive oil', detail:'Receiving drum'}),
+ (s1:Shipment {id:'DN-81', name:'East delivery', detail:'Dispatch note'}),
+ (s2:Shipment {id:'DN-82', name:'Market delivery', detail:'Dispatch note'}),
+ (s3:Shipment {id:'DN-83', name:'East top-up', detail:'Dispatch note'}),
+ (s4:Shipment {id:'DN-84', name:'Hill delivery', detail:'Dispatch note'}),
+ (s5:Shipment {id:'DN-85', name:'Oil delivery', detail:'Dispatch note'}),
+ (east:Store {id:'ST-EQ', name:'East Quay', detail:'Harbour district'}),
+ (market:Store {id:'ST-MH', name:'Market Hall', detail:'Central district'}),
+ (hill:Store {id:'ST-HS', name:'Hill Street', detail:'North district'}),
+ (m1:Meal {id:'PREP-21', name:'Basil pesto', detail:'East lunch prep'}),
+ (m2:Meal {id:'PREP-22', name:'Tomato toast', detail:'Market lunch prep'}),
+ (m3:Meal {id:'PREP-23', name:'Basil pesto', detail:'Hill lunch prep'}),
+ (o)-[:SUPPLIED]->(root), (c)-[:SUPPLIED]->(clean), (oil)-[:SUPPLIED]->(drum),
+ (root)-[:SPLIT_INTO]->(a), (root)-[:SPLIT_INTO]->(b), (a)-[:SPLIT_INTO]->(aa),
+ (a)-[:DISPATCHED]->(s1), (b)-[:DISPATCHED]->(s2), (aa)-[:DISPATCHED]->(s3),
+ (clean)-[:DISPATCHED]->(s4), (drum)-[:DISPATCHED]->(s5),
+ (s1)-[:USED_IN]->(m1), (s3)-[:USED_IN]->(m1), (s5)-[:USED_IN]->(m1),
+ (s2)-[:USED_IN]->(m2), (s4)-[:USED_IN]->(m3),
+ (m1)-[:SERVED_AT]->(east), (m2)-[:SERVED_AT]->(market), (m3)-[:SERVED_AT]->(hill)
+`;

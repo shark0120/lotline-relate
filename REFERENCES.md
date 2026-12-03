@@ -1,0 +1,9 @@
+# Sources and implementation scope
+
+The lockfile pins the runtime to the official @relate/relate-wasm 1.5.0 package. Lotline’s source installation downloads that published package. The hosted judge desk uses its original WASM and JavaScript files and includes the upstream license and binary notices. [Relate at the release commit](https://github.com/relatedb/relate/tree/2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68) · [Apache-2.0 and component notices](licenses/relate-1.5.0/)
+
+GS1 EPCIS examples informed the independent modeling of inputs and outputs of a run, dispatch destinations, and links between original and corrective evidence. All Lotline code, fixtures and quantities are original. The repository LICENSE directs readers to GS1's IP policy. [GS1 example at inspected commit](https://github.com/gs1/EPCIS/blob/6f71468231838e424bb5dfa836e006e8dc69615c/JSON/WithErrorDeclaration/ErrorDeclarationAndCorrectiveEvent.jsonld) · [GS1 license](https://github.com/gs1/EPCIS/blob/6f71468231838e424bb5dfa836e006e8dc69615c/LICENSE)
+
+We studied Marquez's dataset and job lineage to distinguish ingredient lots from production runs. We independently implemented all browser rendering and traversal. [Marquez 0.51.1](https://github.com/MarquezProject/marquez/tree/27a4a1357d9078bc4e6738524dfe5ba9d77aa2df) · [Apache-2.0](https://github.com/MarquezProject/marquez/blob/27a4a1357d9078bc4e6738524dfe5ba9d77aa2df/LICENSE)
+
+GoAlert's dated alert event types informed our distinction between a contact attempt and a receipt. Lotline independently records local, incident-scoped events and corrections. [GoAlert event types](https://github.com/target/goalert/blob/d938a76dd678187f36b93f5c3aef6335e02cd03f/alert/alertlog/type.go) · [Apache-2.0](https://github.com/target/goalert/blob/d938a76dd678187f36b93f5c3aef6335e02cd03f/LICENSE.md)
